@@ -3,11 +3,12 @@ set -euo pipefail
 umask 077
 export RCAC_SCRATCH="${RCAC_SCRATCH:-/scratch/gilbreth/${USER:?}}"
 project="$RCAC_SCRATCH/btt-25-cw"
-campaign="$project/v5-matrix-20261128"
+campaign="${BTT_RATE_CAMPAIGN:-$project/v5-matrix-20261128}"
+source_dir="${BTT_RATE_SCORE_SOURCE:-$campaign/source}"
 root="${BTT_V5_EXPANDED_ROOT:-$campaign/runs/${SLURM_JOB_ID:?}}"
 mkdir -p "$root"
 scontrol show job -o "$SLURM_JOB_ID" > "$root/scheduler-start.txt"
-export PYTHONPATH="$campaign/source/src"
+export PYTHONPATH="$source_dir/src"
 export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 BTT_FLASHLIGHT_VARIANT=unlimited-label-patch
 export BTT_STOP_FILE="$root/stop"
@@ -25,8 +26,8 @@ jq -e --argjson clock "$clock" 'select(.status=="complete" and .timing.expanded_
        .budget_s=([1350, (.forecast_s+180|ceil)]|max)' "$v4" > "$root/admission.json"
 budget=$(jq -er '.budget_s' "$root/admission.json")
 "$project/environments/baseline/bin/python" -m btt25.phone_word_inference \
-    --config configs/local.yaml --registration "$campaign/source/configs/phone_edit_neural_v4.json" \
-    --proposal-config "$campaign/source/configs/phone_edit_candidates_v4.json" --lexicon assets/local/lexicon.txt \
+    --config configs/local.yaml --registration "$source_dir/configs/phone_edit_neural_v4.json" \
+    --proposal-config "$source_dir/configs/phone_edit_candidates_v4.json" --lexicon assets/local/lexicon.txt \
     --arpa runs/compact-a100/lm/train-3gram.arpa --training-text runs/compact-a100/lm/train-normalized.txt \
     --train-lm-manifest runs/compact-a100/lm/manifest.json --kenlm-model runs/compact-a100/lm/train-3gram.binary \
     --decoder-python "$decoder" --decoder-module-path "$project/v2/cache/flashlight-unlimited-12523602/site-packages" \

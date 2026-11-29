@@ -3,7 +3,7 @@ set -euo pipefail
 umask 077
 project="${RCAC_SCRATCH:-/scratch/gilbreth/${USER:?}}/btt-25-cw"
 export RCAC_SCRATCH="${RCAC_SCRATCH:-/scratch/gilbreth/${USER:?}}"
-campaign="$project/v5-matrix-20261128"
+campaign="${BTT_RATE_CAMPAIGN:-$project/v5-matrix-20261128}"
 out="$campaign/runs/${SLURM_JOB_ID:?}"
 mkdir -p "$out"
 scontrol show job -o "$SLURM_JOB_ID" > "$out/scheduler-start.txt"

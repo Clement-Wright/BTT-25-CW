@@ -53,7 +53,9 @@ def optimizer_for(model):
     for name, param in model.named_parameters():
         if param.requires_grad:
             fast = model.spec.family == "causal_conv" or not name.startswith(("gru.", "out."))
-            groups.setdefault(.0003 if fast else .00003, []).append(param)
+            default_lr = .0003 if fast else .00003
+            lr = model.learning_rate(name, default_lr) if hasattr(model, "learning_rate") else default_lr
+            groups.setdefault(lr, []).append(param)
     return torch.optim.AdamW([{"params": params, "lr": lr} for lr, params in groups.items()],
                              weight_decay=.001)
 
@@ -68,8 +70,14 @@ def step_model(model, teacher, opt, row):
     if teacher is not None:
         with torch.no_grad():
             anchor = teacher(smooth_valid(x, model.kernel), [row["day_index"]])[0]
-            prior = (anchor / 2).softmax(-1).repeat_interleave(2, 0)[:len(logits)]
-        loss = loss + .35 * 4 * F.kl_div((logits / 2).log_softmax(-1), prior, reduction="batchmean")
+            if getattr(model, "distill", False):
+                if anchor.shape != logits.shape:
+                    raise ValueError("Distillation requires a matching teacher emission grid")
+                prior = (anchor / 2).softmax(-1)
+            else:
+                prior = (anchor / 2).softmax(-1).repeat_interleave(2, 0)[:len(logits)]
+        weight = .7 if getattr(model, "distill", False) else .35
+        loss = loss + weight * 4 * F.kl_div((logits / 2).log_softmax(-1), prior, reduction="batchmean")
     if not torch.isfinite(loss):
         raise ValueError("Nonfinite training objective")
     loss.backward()
@@ -196,7 +204,11 @@ def study(args, *, encoder=RateEncoder, conditions=None, length=geometry, extra_
                     try:
                         torch.manual_seed(identity["seed"])
                         model = encoder(deepcopy(base), name, kernel).cuda()
-                        teacher = deepcopy(base).cuda().eval().requires_grad_(False) if name == "causal_conv" else None
+                        use_teacher = name == "causal_conv" or getattr(model, "distill", False)
+                        teacher = deepcopy(base).cuda().eval().requires_grad_(False) if use_teacher else None
+                        if getattr(model, "distill", False):
+                            write_json(root / "config.resolved.yaml", {**identity, "condition": name,
+                                       "loss": "CTC + 0.7 * T^2 KL(T=2) from aligned official GRU teacher"})
                         optimizer = optimizer_for(model)
                         state.update(contract=model.contract, trainable_parameters=sum(p.numel() for p in model.parameters() if p.requires_grad))
                         resume = checkpoint if phase == "final" else (args.resume_from / name / "checkpoints/last.pt"

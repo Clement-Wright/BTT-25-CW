@@ -62,7 +62,7 @@ def measured(directory, elapsed_key, frames_key):
     return predictions, ids, report
 
 
-def endpoints(root):
+def endpoints(root, expected_updates=2048):
     results = {}
     for file in sorted(root.glob("*/study/*/metrics.json")):
         row = json.loads(file.read_text(encoding="utf-8"))
@@ -71,7 +71,7 @@ def endpoints(root):
             continue
         if name in results:
             raise ValueError(f"Multiple completed attempts for {name}; select one explicitly")
-        if row["condition"] != name or row["updates"] != 2048 or row["trials"] != 926:
+        if row["condition"] != name or row["updates"] != expected_updates or row["trials"] != 926:
             raise ValueError(f"Unexpected endpoint or tuning coverage for {name}")
         for key, edit, length in (("wer", "word_errors", "words"), ("per", "phone_errors", "phones")):
             counts = row["counts"]
@@ -140,12 +140,12 @@ def compact_endpoints(root, results):
     return trials, performance, identity, counts_by_trial
 
 
-def write_compact_contrasts(counts_by_trial, destination):
+def write_compact_contrasts(counts_by_trial, destination, contrasts=COMPACT_CONTRASTS):
     fields = ("control", "condition", "metric", "delta_pp", "ci95_low_pp", "ci95_high_pp")
     with destination.open("w", newline="", encoding="utf-8") as stream:
         writer = csv.DictWriter(stream, fieldnames=fields)
         writer.writeheader()
-        for control, conditions in COMPACT_CONTRASTS.items():
+        for control, conditions in contrasts.items():
             for condition in conditions:
                 if control not in counts_by_trial or condition not in counts_by_trial:
                     continue
@@ -167,12 +167,11 @@ def write_compact_contrasts(counts_by_trial, destination):
                                                         100 * differences.sum() / denominators.sum(), low, high), strict=True)))
 
 
-def write_comparison_csv(summary, dest):
+def write_comparison_csv(summary, dest, registered=REGISTERED):
     rows = []
-    for name in REGISTERED:
+    for name, spec in registered.items():
         item = summary.get(name, {})
         counts = item.get("counts", {})
-        spec = REGISTERED[name]
         contract = item.get("contract", {})
         for decoder in ("compact", "expanded"):
             result = item if decoder == "compact" else item.get("expanded") or {}

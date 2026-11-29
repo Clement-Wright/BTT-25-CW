@@ -1,5 +1,13 @@
 # Project state
 
+## V6 encoder adaptation
+
+The campaign at `$RCAC_SCRATCH/btt-25-cw/v6-adaptation-20261129` compares 18 conditions at 4,096 updates each. New controls compare upper, first and all-layer tuning plus aligned teacher distillation. Front ends preserve the 14-bin, 80 ms anchor and test raw, five-bin average, direct wavelets and per-channel adaptive state. Gate comparisons use same-cadence controls at 40, 60 and 80 ms. [Study design and reproduction](ADAPTATION_V6.md)
+
+Training arrays `12669854`, `12669855` and `12669856` and decoder arrays `12670051`, `12670052` and `12670053` completed each of the 18 main arms. Jobs `12670054` and `12670055` completed both shorter controls in `budget-controls`. Pair-analysis job `12670460` independently recovered the same word counts and recorded paired trial and session intervals. No campaign jobs remain active. Distillation scored 13.23% expanded WER at 4,096 updates. The frozen checkpoint retains the best earlier tuning WER of 12.66%. [Complete measurements](../reports/adaptation_v6.md)
+
+Two earlier submissions stopped at startup, first on an invalid launcher argument and then on a missing clock module in the isolated source snapshot. Their source receipts, logs and IDs remain on scratch. Reproduce the public report from retrieved endpoints and private membership files with `python scripts/render_adaptation_v6.py --runs runs/v6-adaptation/runs --short-runs runs/v6-adaptation/budget-controls/runs --output runs/v6-adaptation/summary --require-complete`. The next accuracy comparison would test teacher-regularized input adaptation across multiple seeds. The direct Dryad downloads still return HTTP 403 from Gilbreth. [Data and training notes](ADAPTATION_V6.md)
+
 ## V5 input matrix
 
 All thirteen primary 80 ms conditions completed in Slurm array `12655041_0–2` and saved 926 tuning predictions each. Compact WER was 17.92% for the trained 14-bin control, 19.19% for the 20-bin learned Gaussian front end and 18.08% with its raw residual. Expanded array `12658904_0–12` completed all thirteen passes at 13.43%, 14.65% and 14.34% for those three arms. The original frozen checkpoint and expanded decoder still lead at 12.66%. The source and runs are in `$RCAC_SCRATCH/btt-25-cw/v5-matrix-20261128`. [Primary report and figures](../reports/input_primary_v5.md) · [Study and launch commands](INPUT_MATRIX_V5.md)

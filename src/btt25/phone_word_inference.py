@@ -33,6 +33,21 @@ def predict(record, encoder, search, scorer, lex, lm, edits, reg):
     return text,len(pool),sum(v["token_count"] for v in vals)
 
 
+def supported_emission_cache(receipt, origin):
+    contract = receipt["contract"]
+    if contract.get("matrix_version") == 1:
+        return True
+    if "v6_adaptation.py" not in origin.get("hashes", {}):
+        return False
+    from btt25.v6_adaptation import CONDITIONS
+    condition = CONDITIONS.get(receipt["condition"])
+    if condition is None:
+        return False
+    fields = ("grid_ms", "patch", "stride", "emission_ms", "adaptation", "branch", "gate", "classes", "blank")
+    return tuple(contract.get(field) for field in fields) == (
+        20, 14, condition.stride, 20 * condition.stride, condition.layers, condition.branch, condition.gate, 41, 0)
+
+
 def run(args):
     cluster_guard()
     if not torch.cuda.is_available() or not torch.cuda.is_bf16_supported():
@@ -57,11 +72,11 @@ def run(args):
         cached = _by_id(read_jsonl(matrix_cache / "predictions.jsonl"), "matrix emissions")
         receipt = load_json(matrix_cache / "metrics.json")
         origin = load_json(matrix_cache / "provenance.json")
-        if (receipt["status"] != "complete" or receipt["contract"].get("matrix_version") != 1
+        if (receipt["status"] != "complete" or not supported_emission_cache(receipt, origin)
                 or origin["split_hash"] != split["manifest_hash"]
                 or origin["source_sha256"] != cfg["checkpoint_hash"]
                 or set(cached) != {r["trial_id"] for r in rows}):
-            raise ValueError("Expected completed V5 emissions with exact dev_tune coverage")
+            raise ValueError("Expected supported completed emissions with exact dev_tune coverage")
     else:
         rows=sorted((r for r in data if r["split"]==args.partition),key=lambda r:r["official_order_index"])
         if not rows or [r["official_order_index"] for r in rows]!=list(range(len(rows))):

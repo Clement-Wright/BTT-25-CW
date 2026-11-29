@@ -1,0 +1,447 @@
+{
+  "score_split": "dev_tune",
+  "split_hash": "8b7bbaa899ab516c3a1bba6e21ceb58eaf07798ac2d7a591fa14a3ad0a48ffbf",
+  "trials": 926,
+  "words": 6033,
+  "evidence": {
+    "wave_first80": {
+      "evaluation_sha256": "44644bf797375a046dd3c1faecdc7832ff27fd149a4a2a3dcb2fa0a3a6d6c5f7",
+      "predictions_sha256": "170ca9f3eae4faa9f3d44e00288640e8c240b831d651db583b176f27fad83c26"
+    },
+    "bias60": {
+      "evaluation_sha256": "cd25a3ed3ee0e789daddd3cd04397451c0a8606c19c612271544c7c83c4f4616",
+      "predictions_sha256": "f9bec643cd83932052ed491bfa4bb057fce11aff19f0ed9cdb1b276978105cc4"
+    },
+    "elapsed80": {
+      "evaluation_sha256": "14494367384e5f1d31d18292bdfcee9501956689bc186e4f31a94708f18a78d8",
+      "predictions_sha256": "3c58d48cdb285cd4c99b59ca7ce88a637d50b14800a7242eb01f0db8fbd9c997"
+    },
+    "upper80": {
+      "evaluation_sha256": "8044f65498223d16a1661d175e4e5924ca27667259a3d72b438e91494f447176",
+      "predictions_sha256": "5c7d012854cd422a3bf0ec7e4e324d7aac63a3341b65c3d6fffb6388e2403538"
+    },
+    "first80": {
+      "evaluation_sha256": "f062a0cc517552f4a999d453184404eafa7bef42747bc4c5386fee1a87dfd803",
+      "predictions_sha256": "da881c8ceffd6ab40782d867996504e502ae33110ddf527956cf97a05b1b1b41"
+    },
+    "all80": {
+      "evaluation_sha256": "f82e78872eb7587b255d0099cf1079f4272ce16e87457a85b778fbbe953675f7",
+      "predictions_sha256": "ca7060827ff4112202cadacde8626c66b94558c27124dbd27407c69f212e6395"
+    },
+    "distill80": {
+      "evaluation_sha256": "aa1724f7904a7b2f5ffe17cbd6addd2c96f8bd61b6ce80630df04651c1dc239d",
+      "predictions_sha256": "04a5cec95169cdc3ba0b429d57f6d9029612f5b2a5c0085b24305566572f25f8"
+    },
+    "raw_frozen80": {
+      "evaluation_sha256": "9e8306c41cf46bbe7882380b3f6f74388ee0c1f68d7656a841c6472749bb669f",
+      "predictions_sha256": "53cbdb8288cceb7d303fef4515795b5359b9f8539c04d2f873dd48000133db63"
+    },
+    "raw_first80": {
+      "evaluation_sha256": "e423f31bf5990b7de603bb2fadc59764a66d5fb7b369c78327b4cd4a4e279798",
+      "predictions_sha256": "47b3b28f35eb00701e10c46b9e10c02a0070d9803ba0aeca13d014f42d3ac230"
+    },
+    "mean_first80": {
+      "evaluation_sha256": "effbda343f7f3a9f44d50f5d0b8d78e171ed30292bd036f76d9e8b914dcbdb41",
+      "predictions_sha256": "1f3d543e28cc47896a386c8b42bd021e3e473fc7c4db8a2f867546dd4f4e763e"
+    },
+    "wave_frozen80": {
+      "evaluation_sha256": "063dc05aa4e247b8a323546bb54fee53808bd5f01ccb499ec21f0db138c450d8",
+      "predictions_sha256": "4183c6fc00d0636da5dc65a2830beccce75664affcf15c6418099d8d73466cba"
+    },
+    "raw_wave_first80": {
+      "evaluation_sha256": "de5d8f0936044b1d1757f0a15ce20b8ecf524b2a9129790339d9cd78dff30eed",
+      "predictions_sha256": "32b260e7e3ea7bd780a006043d87b9d514fe0fcaf9dd3380a58e212a358e293b"
+    },
+    "state_first80": {
+      "evaluation_sha256": "1a271456160e302a6ed67e845948e7aa763ca7a3a50bec2c390f75635f295069",
+      "predictions_sha256": "52bcbb414e6415fd66f70cbcd7f00c12a7d5f3014478f2399033abdd27ab57d1"
+    },
+    "ordinary40": {
+      "evaluation_sha256": "8ae9f2cee9eafa0c53a447ae4c4bdd63f3a0ee164d311dcae9d384821d310508",
+      "predictions_sha256": "2f834e470441e1bfa5fd641565416c9284d01bbbee5467d01bcb0b1497ab80e9"
+    },
+    "elapsed40": {
+      "evaluation_sha256": "e9e436bee28ad4662bf4ab17f788bcbf68e0f3a6ba9cd8f6bd799cf211b5b528",
+      "predictions_sha256": "6592c6525ac696d57769ef4681c87a026bd8958603317077fb7111746a6fefea"
+    },
+    "elapsed60": {
+      "evaluation_sha256": "5cb1164b0eac9f1687f5f8b08471bb2d7a1fd2e94743fafeda86aa54a7e38e1d",
+      "predictions_sha256": "b827efaec3c60cbf38cdb2451a8478398dac3f803c0aad2dd5de6a46a7a13372"
+    },
+    "bias40": {
+      "evaluation_sha256": "57ef30390580d5098c07c2b64bc1ee248e330e5463f33b3b6add83aa956a0b7e",
+      "predictions_sha256": "9593365127f42a56045c401bc2b55cc1a9cf0b2b0b4da661d83b5603251360f2"
+    },
+    "ordinary60": {
+      "evaluation_sha256": "9d97c69beaf62bceff3b3caeaf14add4033d4467dbaeca763beb66557e2aabbe",
+      "predictions_sha256": "09c21f618bcfbf8b54fa4bb21d8a5bc10519288a2d5c116f4132211a28afe717"
+    },
+    "all80_2048": {
+      "evaluation_sha256": "6c7a916d5acd5f3c1f962b2d0a787b03e04a8c0e58c1c01415058d0315f09d4c",
+      "predictions_sha256": "814c1cd1ad323f70509a9b1433bdcd90c241e023e615ebfcbdccfdfd26e599f6"
+    },
+    "upper80_2048": {
+      "evaluation_sha256": "ef15fafd9c6ae698ab4590104a22c9f3b55668aad23e6959ce024f6b4d5dabde",
+      "predictions_sha256": "90bd8e39ddfa4bd3548d892dfc257ecdb0991063dcccc3a4237db82b2d02ee30"
+    }
+  },
+  "paired": [
+    {
+      "control": "upper80",
+      "condition": "first80",
+      "control_edits": 817,
+      "condition_edits": 829,
+      "delta": 0.001989060169070114,
+      "trials_helped": 90,
+      "trials_harmed": 91,
+      "trial_ci": {
+        "lower": -0.004520550039754525,
+        "upper": 0.008676833987668229,
+        "units": 926,
+        "valid_replicates": 10000
+      },
+      "session_ci": {
+        "lower": -0.006268584087728798,
+        "upper": 0.010236795322869162,
+        "units": 33,
+        "valid_replicates": 10000
+      }
+    },
+    {
+      "control": "upper80",
+      "condition": "all80",
+      "control_edits": 817,
+      "condition_edits": 879,
+      "delta": 0.010276810873528924,
+      "trials_helped": 91,
+      "trials_harmed": 134,
+      "trial_ci": {
+        "lower": 0.0031367371761573007,
+        "upper": 0.01763267391333594,
+        "units": 926,
+        "valid_replicates": 10000
+      },
+      "session_ci": {
+        "lower": 0.0030470112092388,
+        "upper": 0.017204715802504822,
+        "units": 33,
+        "valid_replicates": 10000
+      }
+    },
+    {
+      "control": "upper80",
+      "condition": "upper80_2048",
+      "control_edits": 817,
+      "condition_edits": 829,
+      "delta": 0.001989060169070114,
+      "trials_helped": 73,
+      "trials_harmed": 79,
+      "trial_ci": {
+        "lower": -0.004061111617921053,
+        "upper": 0.008112750813411809,
+        "units": 926,
+        "valid_replicates": 10000
+      },
+      "session_ci": {
+        "lower": -0.004244248667585973,
+        "upper": 0.008301097414993928,
+        "units": 33,
+        "valid_replicates": 10000
+      }
+    },
+    {
+      "control": "all80",
+      "condition": "distill80",
+      "control_edits": 879,
+      "condition_edits": 798,
+      "delta": -0.013426156141223273,
+      "trials_helped": 137,
+      "trials_harmed": 77,
+      "trial_ci": {
+        "lower": -0.020079147153688803,
+        "upper": -0.00680836931252074,
+        "units": 926,
+        "valid_replicates": 10000
+      },
+      "session_ci": {
+        "lower": -0.021719505243138888,
+        "upper": -0.005130519655706446,
+        "units": 33,
+        "valid_replicates": 10000
+      }
+    },
+    {
+      "control": "all80",
+      "condition": "elapsed80",
+      "control_edits": 879,
+      "condition_edits": 918,
+      "delta": 0.006464445549477871,
+      "trials_helped": 124,
+      "trials_harmed": 143,
+      "trial_ci": {
+        "lower": -0.0011719765177814116,
+        "upper": 0.014000472990972027,
+        "units": 926,
+        "valid_replicates": 10000
+      },
+      "session_ci": {
+        "lower": -0.0018300104702312283,
+        "upper": 0.015218124032789005,
+        "units": 33,
+        "valid_replicates": 10000
+      }
+    },
+    {
+      "control": "all80",
+      "condition": "all80_2048",
+      "control_edits": 879,
+      "condition_edits": 825,
+      "delta": -0.008950770760815515,
+      "trials_helped": 118,
+      "trials_harmed": 87,
+      "trial_ci": {
+        "lower": -0.0153999644082263,
+        "upper": -0.0026176728073565216,
+        "units": 926,
+        "valid_replicates": 10000
+      },
+      "session_ci": {
+        "lower": -0.01632588185393427,
+        "upper": -0.0017003021271815534,
+        "units": 33,
+        "valid_replicates": 10000
+      }
+    },
+    {
+      "control": "first80",
+      "condition": "raw_first80",
+      "control_edits": 829,
+      "condition_edits": 833,
+      "delta": 0.0006630200563567048,
+      "trials_helped": 69,
+      "trials_harmed": 65,
+      "trial_ci": {
+        "lower": -0.00412750696922351,
+        "upper": 0.005619974183809102,
+        "units": 926,
+        "valid_replicates": 10000
+      },
+      "session_ci": {
+        "lower": -0.0036018048680755673,
+        "upper": 0.00505054620520724,
+        "units": 33,
+        "valid_replicates": 10000
+      }
+    },
+    {
+      "control": "first80",
+      "condition": "mean_first80",
+      "control_edits": 829,
+      "condition_edits": 823,
+      "delta": -0.000994530084535057,
+      "trials_helped": 85,
+      "trials_harmed": 85,
+      "trial_ci": {
+        "lower": -0.006617066245383324,
+        "upper": 0.004653501139501914,
+        "units": 926,
+        "valid_replicates": 10000
+      },
+      "session_ci": {
+        "lower": -0.006826143445573406,
+        "upper": 0.004949830100870126,
+        "units": 33,
+        "valid_replicates": 10000
+      }
+    },
+    {
+      "control": "first80",
+      "condition": "wave_first80",
+      "control_edits": 829,
+      "condition_edits": 817,
+      "delta": -0.001989060169070114,
+      "trials_helped": 85,
+      "trials_harmed": 68,
+      "trial_ci": {
+        "lower": -0.007420844327176768,
+        "upper": 0.003648001413971533,
+        "units": 926,
+        "valid_replicates": 10000
+      },
+      "session_ci": {
+        "lower": -0.00755341491231102,
+        "upper": 0.003208441696436205,
+        "units": 33,
+        "valid_replicates": 10000
+      }
+    },
+    {
+      "control": "first80",
+      "condition": "raw_wave_first80",
+      "control_edits": 829,
+      "condition_edits": 843,
+      "delta": 0.002320570197248467,
+      "trials_helped": 58,
+      "trials_harmed": 71,
+      "trial_ci": {
+        "lower": -0.0026650012215190867,
+        "upper": 0.007330991543975986,
+        "units": 926,
+        "valid_replicates": 10000
+      },
+      "session_ci": {
+        "lower": -0.003039708674679413,
+        "upper": 0.007583259430647569,
+        "units": 33,
+        "valid_replicates": 10000
+      }
+    },
+    {
+      "control": "first80",
+      "condition": "state_first80",
+      "control_edits": 829,
+      "condition_edits": 823,
+      "delta": -0.000994530084535057,
+      "trials_helped": 52,
+      "trials_harmed": 46,
+      "trial_ci": {
+        "lower": -0.005612506043604682,
+        "upper": 0.003703844208396564,
+        "units": 926,
+        "valid_replicates": 10000
+      },
+      "session_ci": {
+        "lower": -0.0054319716698186925,
+        "upper": 0.0034959842621465243,
+        "units": 33,
+        "valid_replicates": 10000
+      }
+    },
+    {
+      "control": "ordinary40",
+      "condition": "bias40",
+      "control_edits": 960,
+      "condition_edits": 982,
+      "delta": 0.0036466103099618763,
+      "trials_helped": 143,
+      "trials_harmed": 157,
+      "trial_ci": {
+        "lower": -0.004618692266654072,
+        "upper": 0.011798543681276063,
+        "units": 926,
+        "valid_replicates": 10000
+      },
+      "session_ci": {
+        "lower": -0.005091491719689484,
+        "upper": 0.012725557604720676,
+        "units": 33,
+        "valid_replicates": 10000
+      }
+    },
+    {
+      "control": "ordinary40",
+      "condition": "elapsed40",
+      "control_edits": 960,
+      "condition_edits": 994,
+      "delta": 0.005635670479031991,
+      "trials_helped": 143,
+      "trials_harmed": 168,
+      "trial_ci": {
+        "lower": -0.0026062982843797046,
+        "upper": 0.013930735983740044,
+        "units": 926,
+        "valid_replicates": 10000
+      },
+      "session_ci": {
+        "lower": -0.003796541692871107,
+        "upper": 0.01491754218418198,
+        "units": 33,
+        "valid_replicates": 10000
+      }
+    },
+    {
+      "control": "bias40",
+      "condition": "elapsed40",
+      "control_edits": 982,
+      "condition_edits": 994,
+      "delta": 0.001989060169070114,
+      "trials_helped": 123,
+      "trials_harmed": 134,
+      "trial_ci": {
+        "lower": -0.005917412736849353,
+        "upper": 0.00977523991613505,
+        "units": 926,
+        "valid_replicates": 10000
+      },
+      "session_ci": {
+        "lower": -0.006666777851901255,
+        "upper": 0.010296988009738585,
+        "units": 33,
+        "valid_replicates": 10000
+      }
+    },
+    {
+      "control": "ordinary60",
+      "condition": "bias60",
+      "control_edits": 926,
+      "condition_edits": 867,
+      "delta": -0.009779545831261395,
+      "trials_helped": 154,
+      "trials_harmed": 124,
+      "trial_ci": {
+        "lower": -0.01790154152163101,
+        "upper": -0.0015077272043709374,
+        "units": 926,
+        "valid_replicates": 10000
+      },
+      "session_ci": {
+        "lower": -0.020152080395811463,
+        "upper": 0.0006640893963329523,
+        "units": 33,
+        "valid_replicates": 10000
+      }
+    },
+    {
+      "control": "ordinary60",
+      "condition": "elapsed60",
+      "control_edits": 926,
+      "condition_edits": 882,
+      "delta": -0.0072932206199237525,
+      "trials_helped": 161,
+      "trials_harmed": 141,
+      "trial_ci": {
+        "lower": -0.016047183633757005,
+        "upper": 0.0014854304390002544,
+        "units": 926,
+        "valid_replicates": 10000
+      },
+      "session_ci": {
+        "lower": -0.017501612152348155,
+        "upper": 0.0023490733860253594,
+        "units": 33,
+        "valid_replicates": 10000
+      }
+    },
+    {
+      "control": "bias60",
+      "condition": "elapsed60",
+      "control_edits": 867,
+      "condition_edits": 882,
+      "delta": 0.002486325211337643,
+      "trials_helped": 121,
+      "trials_harmed": 132,
+      "trial_ci": {
+        "lower": -0.004904066247437355,
+        "upper": 0.010008285574147608,
+        "units": 926,
+        "valid_replicates": 10000
+      },
+      "session_ci": {
+        "lower": -0.005145669256948116,
+        "upper": 0.010355913941891563,
+        "units": 33,
+        "valid_replicates": 10000
+      }
+    }
+  ]
+}

@@ -164,3 +164,15 @@ v5-b10-p8-s1-12658911,dev_tune,complete,gilbreth:v5-matrix-20261128/runs/1265891
 v5-b10-p9-s1-12658919,dev_tune,complete,gilbreth:v5-matrix-20261128/runs/12658919/study/b10_p9_s1,1070,926,0.37908545727136433,0.5454997513674789,2048 updates on held-grid input; elapsed is monitored final phase
 v5-b10-p10-s1-12658920,dev_tune,complete,gilbreth:v5-matrix-20261128/runs/12658920/study/b10_p10_s1,991,926,0.3735007496251874,0.555942317255097,2048 updates on held-grid input; elapsed is monitored final phase
 v5-b10-p11-s1-12658921,dev_tune,complete,gilbreth:v5-matrix-20261128/runs/12658921/study/b10_p11_s1,1010,926,0.3694527736131934,0.5410243659870712,2048 updates on held-grid input; elapsed is monitored final phase
+v6-initial-12669644,training-array,failed,gilbreth:v6-adaptation-20261129/attempt1,0,0,,,Launcher argument failed before loading data; standby array also failed on two started tasks and remaining tasks were cancelled
+v6-import-12669728,training-array,failed,gilbreth:v6-adaptation-20261129/attempt2,0,0,,,The copied V5 runtime lacked v5_clock.py; started tasks failed at import and remaining tasks were cancelled
+v6-owned-12669854,training-array,complete,gilbreth:v6-adaptation-20261129/runs/.,2678,1852,,,Both tasks exited zero; elapsed sums Slurm task wall times
+v6-fused-12669855,training-array,complete,gilbreth:v6-adaptation-20261129/runs/.,18504,12038,,,All 13 tasks exited zero; elapsed sums Slurm task wall times
+v6-elapsed-12669856,training-array,complete,gilbreth:v6-adaptation-20261129/runs/.,7583,2778,,,All three elapsed-time tasks exited zero; elapsed sums Slurm task wall times
+v6-original-decodes-12669857,dev_tune,cancelled,gilbreth:v6-adaptation-20261129/original-decoder-dependencies,0,0,,,Three initial decoder arrays replaced before starting to use the V6 cache contract
+v6-expanded-12670051,dev_tune,complete,gilbreth:v6-adaptation-20261129/runs/.,548,1852,,,Two complete fixed expanded decodes; elapsed sums Slurm task wall times
+v6-expanded-12670052,dev_tune,complete,gilbreth:v6-adaptation-20261129/runs/.,2877,12038,,,Thirteen complete fixed expanded decodes; elapsed sums Slurm task wall times
+v6-expanded-12670053,dev_tune,complete,gilbreth:v6-adaptation-20261129/runs/.,851,2778,,,Three complete fixed expanded decodes; elapsed sums Slurm task wall times
+v6-budget-12670054,training-array,complete,gilbreth:v6-adaptation-20261129/budget-controls/runs/.,2206,1852,,,Both shorter controls completed; verified the shared training prefix
+v6-budget-expanded-12670055,dev_tune,complete,gilbreth:v6-adaptation-20261129/budget-controls/runs/.,316,1852,,,Two complete fixed expanded decodes for the matched shorter controls
+v6-paired-expanded-12670460,dev_tune,complete,gilbreth:v6-adaptation-20261129/analysis/paired-expanded.json,21,0,,,Recomputed 20 expanded word scores and 17 paired comparisons from existing predictions
