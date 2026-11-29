@@ -156,7 +156,11 @@ v5-clock-12659277,dev_tune,failed,gilbreth:v5-matrix-20261128/runs/12659277,93,,
 v5-extensions-expanded-12659442,dev_tune,cancelled,gilbreth:v5-matrix-20261128/runs/12659442/.,,,,,Training dependency failed
 v5-clock-expanded-12659443,dev_tune,cancelled,gilbreth:v5-matrix-20261128/runs/12659443/.,,,,,Training dependency failed
 v5-extensions-12659553,dev_tune,submitted,gilbreth:v5-matrix-20261128/runs/12659553/study,,,,,Corrected snapshot for native projection and Morlet modulation and event-gated emissions
-v5-ranker-12659554,dev_tune,submitted,gilbreth:v5-matrix-20261128/runs/12659554/ranker,,,,,Corrected snapshot for listwise calibration over immutable V4 candidates
+v5-ranker-12659554,dev_tune,complete,gilbreth:v5-matrix-20261128/runs/12659554/ranker,113,926,,0.20487319741422177,1236 edits against archived 764-edit rule; 574-edit oracle
 v5-clock-12659555,dev_tune,submitted,gilbreth:v5-matrix-20261128/runs/12659555/study,,,,,Fixed 14-bin input with physical-time gate retention initialization at 40 and 60 ms
 v5-extensions-expanded-12659558,dev_tune,submitted,gilbreth:v5-matrix-20261128/runs/12659558/.,,,,,Fixed expanded decoder after corrected front-end training
 v5-clock-expanded-12659559,dev_tune,submitted,gilbreth:v5-matrix-20261128/runs/12659559/.,,,,,Fixed expanded decoder after corrected clock-adjusted GRU training
+v5-b10-p8-s1-12658911,dev_tune,complete,gilbreth:v5-matrix-20261128/runs/12658911/study/b10_p8_s1,906,926,0.37998500749625186,0.5590916625227913,2048 updates on held-grid input; elapsed is monitored final phase
+v5-b10-p9-s1-12658919,dev_tune,complete,gilbreth:v5-matrix-20261128/runs/12658919/study/b10_p9_s1,1070,926,0.37908545727136433,0.5454997513674789,2048 updates on held-grid input; elapsed is monitored final phase
+v5-b10-p10-s1-12658920,dev_tune,complete,gilbreth:v5-matrix-20261128/runs/12658920/study/b10_p10_s1,991,926,0.3735007496251874,0.555942317255097,2048 updates on held-grid input; elapsed is monitored final phase
+v5-b10-p11-s1-12658921,dev_tune,complete,gilbreth:v5-matrix-20261128/runs/12658921/study/b10_p11_s1,1010,926,0.3694527736131934,0.5410243659870712,2048 updates on held-grid input; elapsed is monitored final phase

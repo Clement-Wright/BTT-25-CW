@@ -34,6 +34,12 @@ For a complete condition, pass its directory containing `metrics.json`, `predict
 
 For the rest of the geometry matrix, `gilbreth_v5_grid_expanded.sh` takes the training array ID and resolves the matching completed task through `sacct`. Submit it with the same index range and an `aftercorr` dependency. The wrapper uses an immutable `scoring-source/hpc` launcher snapshot. A preempted training task must be resumed before its decoder run can proceed.
 
+After collecting the private run directories, render the completed cells with the command below. Grey cells have no verified score. The renderer rejects duplicate endpoints and checks each corpus denominator before plotting.
+
+```bash
+python scripts/render_input_matrix_v5.py --runs runs/v5-matrix/runs --output runs/v5-matrix/summary
+```
+
 ## Follow-up conditions
 
 The next three front ends use the same 20-bin, 80 ms configuration and seed. The native projection initializes a full 20-bin GRU input matrix to reproduce interpolation into the 14 pretrained positions. The Morlet filter uses trailing 6 and 12 Hz wavelet magnitudes to modulate a raw-plus-Gaussian residual. The event head leaves the recurrent period at 80 ms and emits 20 ms updates from the latest transformed features. It starts by repeating the recurrent prediction and learns a gated residual. The ranker uses 256 official training trials and evaluates the saved V4 tune lists against their fixed 764-error control. See [current jobs](STATE.md).

@@ -55,6 +55,25 @@ We changed the blank logit on cached emissions from the trained 14-bin controls.
 
 Without adjustment, the 40 ms model made 845 more phone edits than the 80 ms control. Substitutions account for 465 of those edits, insertions for 214, and deletions for 166. At 40 ms, −0.25 recovered 27 phone deletions but saved only three phone edits overall and nine word edits. At 80 ms, neither negative offset improved WER. The run saved all 9,260 predictions before a report-formatting error caused a nonzero Slurm exit. We verified the ten files and recovered the report from their saved metrics. [Blank sweep counts](blank_calibration_v5.json)
 
+## A learned ranker on the fixed candidate lists
+
+The original expanded decoder still chose texts with 764 word errors on the 926 tuning trials. The learned residual made 1,236 errors on exactly the same candidates, raising WER from 12.66% to 20.49%. It helped 26 trials and harmed 394. The paired increase was 7.82 percentage points (95% interval, 6.74 to 8.88). The best available candidate per trial would make 574 errors, so this failure came from candidate selection.
+
+The same problem appeared on the fitting set. The frozen rule made one word error across the 256 official-training trials, which the parent encoder had seen during training. The fitted rule made 192. The soft training targets assigned probability to candidates with errors even when the original rule already selected the minimum-edit candidate. This fit degraded the decision rule on both sets. [Training replay, tuning counts and resources](input_ranker_v5.json)
+
+## First timing-matrix results
+
+These four completed geometry cells use a 10 ms held grid and stride 1. The input repeats each released 20 ms bin twice. The encoder updates every 10 ms but sees a fresh neural measurement only every 20 ms. Each cell completed 2,048 updates and saved all 926 compact predictions.
+
+| Patch bins | Phone errors | PER | Word errors | Compact WER |
+|---:|---:|---:|---:|---:|
+| 8 | 10,138 | 38.00% | 3,373 | 55.91% |
+| 9 | 10,114 | 37.91% | 3,291 | 54.55% |
+| 10 | 9,965 | 37.35% | 3,354 | 55.59% |
+| 11 | 9,857 | 36.95% | 3,264 | 54.10% |
+
+The 11-bin patch made 109 fewer word edits than the 8-bin patch in this early slice. These four cells vary patch width at one very fast update interval. The native 20 ms grid and the other strides are needed to separate the effects of patch duration and recurrent cadence.
+
 ## Evidence and run status
 
 Training used A100 40 GB GPUs and four CPU cores per task. Peak whole-job host memory including file cache was 10.65 GB across the primary array. The 13 conditions saved 12,038 predictions and 13 checkpoints. The paired intervals resample session/block units 2,000 times and are descriptive across this set of comparisons.

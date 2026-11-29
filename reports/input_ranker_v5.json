@@ -1,0 +1,34 @@
+{
+  "job_id": 12659554,
+  "score_split": "dev_tune",
+  "status": "complete",
+  "tune": {
+    "trials": 926,
+    "words": 6033,
+    "word_errors": 1236,
+    "baseline_errors": 764,
+    "candidate_oracle_errors": 574,
+    "trials_helped": 26,
+    "trials_harmed": 394,
+    "paired_interval": {
+      "lower": 0.06742814979201085,
+      "upper": 0.08875991479735958,
+      "units": 43,
+      "valid_replicates": 2000
+    }
+  },
+  "training_replay": {
+    "trials": 256,
+    "candidates": 6535,
+    "baseline_errors": 1,
+    "word_errors": 192,
+    "candidate_oracle_errors": 0,
+    "trials_changed": 182
+  },
+  "resources": {
+    "slurm_elapsed_seconds": 113,
+    "monitored_elapsed_seconds": 91.12912746984512,
+    "peak_cgroup_bytes": 10699345920,
+    "peak_cuda_allocated_bytes": 541195776
+  }
+}
