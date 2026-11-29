@@ -7,12 +7,14 @@ from pathlib import Path
 from time import perf_counter
 
 import torch
+import numpy as np
 
 from btt25.assets import sha256
 from btt25.benchmark import SERVER, feature_encoder, native_decoder
-from btt25.data import read_trial, write_json
-from btt25.evaluation import export_submission
-from btt25.inference import load_config, load_json
+from btt25.ctc import greedy_ctc
+from btt25.data import attach_corpus_metadata, load_split_manifest, read_trial, reference_only, write_json
+from btt25.evaluation import _by_id, _selection, evaluate_predictions, export_submission
+from btt25.inference import load_config, load_json, read_jsonl
 from btt25.phone_edit_candidates import Neighbors, Trigram
 from btt25.phone_word_fusion import assemble, select
 from btt25.qwen_scorer import cluster_guard
@@ -44,9 +46,26 @@ def run(args):
         raise ValueError("Agreement-pair merging is registered for the trained two-rate encoder")
     cfg=load_config(args.config)
     data=load_json(cfg["data_manifest"])
-    rows=sorted((r for r in data if r["split"]==args.partition),key=lambda r:r["official_order_index"])
-    if not rows or [r["official_order_index"] for r in rows]!=list(range(len(rows))):
-        raise ValueError("Missing or noncontiguous official trial order")
+    matrix_cache = getattr(args, "matrix_cache", None)
+    if matrix_cache:
+        if args.partition != "val" or trained_two_rate:
+            raise ValueError("Matrix cache scoring is available only for validation dev_tune")
+        if cfg.get("corpus_metadata"):
+            data = attach_corpus_metadata(data, cfg["corpus_metadata"])
+        split = load_split_manifest(cfg["split_manifest"], data)
+        rows = _selection(_by_id(data, "trial"), split, "dev_tune")
+        cached = _by_id(read_jsonl(matrix_cache / "predictions.jsonl"), "matrix emissions")
+        receipt = load_json(matrix_cache / "metrics.json")
+        origin = load_json(matrix_cache / "provenance.json")
+        if (receipt["status"] != "complete" or receipt["contract"].get("matrix_version") != 1
+                or origin["split_hash"] != split["manifest_hash"]
+                or origin["source_sha256"] != cfg["checkpoint_hash"]
+                or set(cached) != {r["trial_id"] for r in rows}):
+            raise ValueError("Expected completed V5 emissions with exact dev_tune coverage")
+    else:
+        rows=sorted((r for r in data if r["split"]==args.partition),key=lambda r:r["official_order_index"])
+        if not rows or [r["official_order_index"] for r in rows]!=list(range(len(rows))):
+            raise ValueError("Missing or noncontiguous official trial order")
     if len({r["trial_id"] for r in rows})!=len(rows):
         raise ValueError("Duplicate trial IDs")
     reg=load_json(args.registration)
@@ -65,9 +84,10 @@ def run(args):
         raise ValueError("Reconstructed word counts differ from the development run")
     out=args.output
     out.mkdir(parents=True,exist_ok=False)
-    write_json(out/"config.resolved.yaml",{"partition":args.partition,"trials":len(rows),"stage":"features to final text",
+    stage = "cached logits to final text" if matrix_cache else "features to final text"
+    write_json(out/"config.resolved.yaml",{"partition":args.partition,"trials":len(rows),"stage":stage,
                "references_loaded":False,"encoder":cfg["checkpoint_hash"],
-               "frontend":"trained_two_rate" if trained_two_rate else "official",
+               "frontend":"matrix_cache" if matrix_cache else ("trained_two_rate" if trained_two_rate else "official"),
                "merge_agree":merge_agree,"beam":args.beam,"nbest":args.nbest,
                "lm_weight":args.lm_weight,"registration":reg,"proposals":edits,"max_seconds":args.max_seconds})
     hashes={k:sha256(v) for k,v in {"features_manifest":cfg["data_manifest"],"config":args.config,
@@ -80,7 +100,23 @@ def run(args):
     with (out/"predictions.jsonl").open("x",encoding="utf-8",buffering=1) as stream:
         try:
             with ResourceMonitor(out/"resources.json",max_seconds=args.max_seconds) as monitor:
-                if trained_two_rate:
+                if matrix_cache:
+                    hashes["matrix_input_predictions"] = sha256(matrix_cache / "predictions.jsonl")
+                    hashes["matrix_input_metrics"] = sha256(matrix_cache / "metrics.json")
+
+                    def encoder(row):
+                        rel = Path(cached[row["trial_id"]]["logits"])
+                        expected = Path("logits") / f'{row["official_order_index"]:05d}.npy'
+                        if rel != expected:
+                            raise ValueError("Unexpected cached matrix emission filename")
+                        array = np.load(matrix_cache / rel, allow_pickle=False)
+                        shape = (cached[row["trial_id"]]["emission_frames"], 41)
+                        if array.shape != shape or array.dtype != np.float32 or not np.isfinite(array).all():
+                            raise ValueError("Invalid cached matrix emissions")
+                        if greedy_ctc(array.argmax(-1).tolist()) != cached[row["trial_id"]]["phones"]:
+                            raise ValueError("Cached emissions disagree with saved greedy phones")
+                        return array, {}
+                elif trained_two_rate:
                     from btt25.two_rate_expanded import DELTA, load_trained
                     from btt25.v4_rate_decode import transform
                     expected_sha256=DELTA if trained_hash is None else trained_hash
@@ -113,6 +149,8 @@ def run(args):
                         item={"trial_id":r["trial_id"],"official_order_index":r["official_order_index"],
                               "text":text,"status":"ok","empty":not bool(text),"candidates":choices,
                               "lm_tokens":tokens,"elapsed_s":perf_counter()-started,"raw_frames":r["input_length"]}
+                        if matrix_cache:
+                            item["phoneme_ids"] = cached[r["trial_id"]]["phones"]
                         predictions.append(item)
                         stream.write(json.dumps(item,allow_nan=False)+"\n")
                     monitor.check()
@@ -126,6 +164,10 @@ def run(args):
                         or [row["text"] for row in table]!=[r["text"] for r in predictions]):
                     raise ValueError("Round-trip submission verification failed")
                 outcome["submission_sha256"]=sha256(submission)
+            if matrix_cache:
+                outcome["references_loaded"] = True
+                scores = evaluate_predictions(predictions, data, split, reference_only, score_split="dev_tune")
+                write_json(out/"evaluation.json", scores["metrics"])
             outcome["status"]="complete"
         except BaseException as error:
             outcome.update(status="incomplete",error=repr(error))
@@ -133,9 +175,11 @@ def run(args):
         finally:
             outcome.update(saved_predictions=len(predictions),empty=sum(r["empty"] for r in predictions))
             write_json(out/"metrics.json",outcome)
-            (out/"report.md").write_text(f"# Reference-free {args.partition} decoding\n\n"
+            title = "Matrix dev_tune evaluation" if matrix_cache else f"Reference-free {args.partition} decoding"
+            note = "See evaluation.json for the completed tuning score." if matrix_cache and outcome["status"] == "complete" else ""
+            (out/"report.md").write_text(f"# {title}\n\n"
                 f"{outcome['status']}. Saved {len(predictions)} of {len(rows)} predicted texts. "
-                f"Empty predictions: {outcome['empty']}. No reference-based score was computed.\n",encoding="utf-8")
+                f"Empty predictions: {outcome['empty']}. {note}\n",encoding="utf-8")
 
 
 if __name__=="__main__":
@@ -144,6 +188,7 @@ if __name__=="__main__":
                 "train-lm-manifest","decoder-python","decoder-module-path","kenlm-model","output"):
         p.add_argument("--"+key,type=Path,required=True)
     p.add_argument("--verify-counts",type=Path)
+    p.add_argument("--matrix-cache", type=Path, help="Score a completed V5 dev_tune emission cache")
     p.add_argument("--trained-two-rate",type=Path,help="Directory containing the verified 2048-update study metrics and checkpoint")
     p.add_argument("--trained-two-rate-sha256",help="Expected SHA-256 for an independently trained compatible delta; default uses the measured released-run digest")
     p.add_argument("--merge-agree",action="store_true",help="Average posteriors for neighboring pairs with equal argmax")

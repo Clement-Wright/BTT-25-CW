@@ -26,7 +26,7 @@ from .training import atomic_checkpoint
 from .v4_rate import RateEncoder, SPECS, geometry
 
 
-def common_order(records, count, monitor):
+def common_order(records, count, monitor, *, conditions=None, length=geometry):
     # Shuffle once before feasibility filtering. Check only the requested prefix,
     # sharing the most restrictive supported geometry across all conditions.
     train = [r for r in records if r["split"] == "train"]
@@ -36,7 +36,7 @@ def common_order(records, count, monitor):
     for row in trial_order(train):
         monitor.check()
         labels = reference_only(row)["phoneme_ids"]
-        shortest = min(geometry(name, row["input_length"]) for name in SPECS)
+        shortest = min(length(name, row["input_length"]) for name in (conditions or SPECS))
         if labels and shortest >= ctc_minimum_frames(labels):
             result.append(row)
             if len(result) == count:
@@ -123,7 +123,7 @@ def evaluate(model, records, decode, directory, monitor, final):
             "mean_pipeline_seconds": float(np.mean(seconds)), "trials": len(records)}
 
 
-def study(args):
+def study(args, *, encoder=RateEncoder, conditions=None, length=geometry, extra_sources=(), seed=20261127):
     if not torch.cuda.is_available() or not os.environ.get("SLURM_JOB_ID"):
         raise RuntimeError("Use this real-data study inside an allocated CUDA Slurm job")
     if len(set(args.conditions)) != len(args.conditions) or args.updates < 1:
@@ -144,11 +144,13 @@ def study(args):
     ordered = sorted(tune, key=lambda r: r["input_length"])
     pilot = [ordered[i] for i in np.unique(np.linspace(0, len(ordered)-1, min(12, len(ordered)), dtype=int))]
     source_hashes = {p.name: sha256(p) for p in [Path(__file__), Path(__file__).with_name("v4_rate.py"),
-                     args.lexicon, args.kenlm_model, Path(cfg["data_manifest"]), args.config]}
+                     args.lexicon, args.kenlm_model, Path(cfg["data_manifest"]), args.config, *extra_sources]}
     setup = args.output / "setup"
     setup.mkdir()
     with ResourceMonitor(setup / "resources.json", max_seconds=args.max_seconds) as monitor:
-        order, rejected = common_order(records, args.updates, monitor)
+        if conditions is not None and any(length(name, min(r["input_length"] for r in tune)) < 1 for name in conditions):
+            raise ValueError("Registered geometry cannot emit on every tuning trial")
+        order, rejected = common_order(records, args.updates, monitor, conditions=conditions, length=length)
         base, upstream = load_encoder(cfg["checkpoint"], cfg["model_args"], "cpu", cfg["checkpoint_hash"])
         if base.contract_hash != cfg["contract_hash"]:
             raise ValueError("Checkpoint contract mismatch")
@@ -164,7 +166,7 @@ def study(args):
         raise BudgetExceeded("Resource budget during setup")
     identity = {"source_sha256": cfg["checkpoint_hash"], "contract_hash": cfg["contract_hash"],
                 "split_hash": split["manifest_hash"], "membership_hash": object_hash(membership),
-                "seed": 20261127, "updates": args.updates, "hashes": source_hashes, "decode": {
+                "seed": seed, "updates": args.updates, "hashes": source_hashes, "decode": {
                     "beam": args.beam, "lm_weight": args.lm_weight, "nbest": args.nbest,
                     "beam_threshold": args.beam_threshold}}
     write_json(args.output / "config.resolved.yaml", {**identity, "arguments": {
@@ -193,7 +195,7 @@ def study(args):
                 with ResourceMonitor(out / "resources.json", max_seconds=args.max_seconds - (monotonic() - started)) as monitor:
                     try:
                         torch.manual_seed(identity["seed"])
-                        model = RateEncoder(deepcopy(base), name, kernel).cuda()
+                        model = encoder(deepcopy(base), name, kernel).cuda()
                         teacher = deepcopy(base).cuda().eval().requires_grad_(False) if name == "causal_conv" else None
                         optimizer = optimizer_for(model)
                         state.update(contract=model.contract, trainable_parameters=sum(p.numel() for p in model.parameters() if p.requires_grad))
@@ -293,21 +295,25 @@ def study(args):
         raise
 
 
-def main():
+def parser_for(specs=SPECS):
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("config", "lexicon", "kenlm-model", "decoder-python", "output"):
         parser.add_argument(f"--{name}", required=True, type=Path)
     parser.add_argument("--decoder-module-path", type=Path)
     parser.add_argument("--corpus-metadata", type=Path)
     parser.add_argument("--resume-from", type=Path)
-    parser.add_argument("--conditions", choices=list(SPECS), required=True, nargs="+")
+    parser.add_argument("--conditions", choices=list(specs), required=True, nargs="+")
     parser.add_argument("--updates", type=int, default=2048)
     parser.add_argument("--pilot-seconds", type=int, default=900)
     parser.add_argument("--max-seconds", type=float, default=5400)
     parser.add_argument("--beam", type=int, default=50)
     parser.add_argument("--lm-weight", type=float, default=2.)
     parser.set_defaults(nbest=10, beam_threshold=25., start_timeout=120., request_timeout=30.)
-    study(parser.parse_args())
+    return parser
+
+
+def main():
+    study(parser_for().parse_args())
 
 
 if __name__ == "__main__":

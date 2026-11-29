@@ -1,5 +1,13 @@
 # Project state
 
+## V5 input matrix
+
+All thirteen primary 80 ms conditions completed in Slurm array `12655041_0–2` and saved 926 tuning predictions each. The trained 14-bin control reached 17.92% compact WER. The 20-bin learned transform and activation reached 19.19%. Adding the raw residual brought it to 18.08%. The source and runs are in `$RCAC_SCRATCH/btt-25-cw/v5-matrix-20261128`. [Primary counts and paired intervals](../reports/input_primary_v5.json) · [Study and launch commands](INPUT_MATRIX_V5.md)
+
+Standby array `12658903_3–32` is training the other 117 timing cells, up to four concurrent tasks. Expanded decoding uses normal array `12658904_0–12` for the thirteen primary models and standby array `12659154_3–32` after matching training tasks complete. Normal jobs `12658994` and `12659105` follow primary decoding and run the new front ends and candidate ranker respectively. Job `12659238` compares five CTC blank log-odds offsets on saved 40 ms and 80 ms emissions. Job `12659277` tests a clock-adjusted GRU update-gate initialization at 40 and 60 ms after the front-end job.
+
+Next, run `sacct -j 12658903,12658904,12659154,12658994,12659105,12659238,12659277 --format=JobID,State,Elapsed,ExitCode`. Retrieve each complete `study/*/metrics.json`, `study/*/predictions.jsonl`, and `expanded/evaluation.json` with its provenance and resources. Resume preempted conditions from their verified partial checkpoints and original seeds. Register replacement decoder tasks for any training task that had to be resubmitted. Genuine finer neural bins from the same trials are unavailable in the released features.
+
 ## T15 output rate and input representation study
 
 The 13 trained conditions finished 2,048 matched training updates each. All have checkpoints and 926 saved tuning predictions. Job `12625888` timed 1,008 complete feature-to-text requests across 14 systems on one A100-40GB. The official checkpoint still has the lowest PER. The best word decoder on those emissions made 764 word errors in 6,033 tuning words (12.66%). Official test export `12626394` saved 1,450 nonempty predictions in order. The hidden-test score is unknown. [Encoder results](../reports/rate_v4.md) · [Word decoder](../reports/phone_robustness.md) · [Job ledger](../runs/ledger.csv)

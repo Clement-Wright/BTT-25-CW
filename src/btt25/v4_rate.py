@@ -57,10 +57,10 @@ class HistoryBlock(nn.Module):
 class RateEncoder(nn.Module):
     """The supplied official module is owned by this encoder. Input is one unpadded trial."""
 
-    def __init__(self, official_cpu, condition, kernel_cpu):
+    def __init__(self, official_cpu, condition, kernel_cpu, *, spec=None):
         super().__init__()
         self.condition = condition
-        self.spec = spec = SPECS[condition]
+        self.spec = spec = SPECS[condition] if spec is None else spec
         self.contract = {"condition": condition, **asdict(spec), "acquisition_ms": 20,
                          "synthetic_held_grid": spec.grid_ms == 10, "classes": official_cpu.n_classes,
                          "blank": 0, "parent_contract": getattr(official_cpu, "contract_hash", None)}
