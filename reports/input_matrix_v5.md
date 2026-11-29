@@ -29,6 +29,10 @@ The widened input matrix did not recover the 20-bin model’s accuracy loss. It 
 
 ![Phoneme and word errors for each 20-bin smoother](figures/input_matrix_v5_smoothers.png)
 
+At 80 ms, widening the original front end from 14 to 20 bins added 0.61 points of compact WER. Widening it to 30 bins added 2.55 points (paired 95% interval 1.75 to 3.37). Within the learned 20-bin family, the raw residual lowered compact WER by 1.11 points relative to its Gaussian control (−1.73 to −0.53). The intervals for the activity, FFT and Morlet variants each spanned zero. The separate 40 ms gate initialization reduced PER by 1.79 points (−2.16 to −1.43) against the unadjusted 40 ms model. Its compact WER difference was −0.70 points (−1.71 to +0.31).
+
+The paired intervals use 10,000 resamples of the same 926 tuning trials. Each resample sums its edits and reference lengths before taking their ratio. These exploratory intervals are unadjusted for multiple comparisons and cover variation across trials for one trained seed. [Compact decoder paired contrasts](input_matrix_v5_compact_contrasts.csv)
+
 ## Speed and memory scope
 
 Compact latency covers feature read, transfer, preprocessing, encoder inference and word search. Expanded latency covers cached-logit read, candidate search, DistilGPT2 and selection. Both use one completed request per trial. The memory measure for compact covers its final training and evaluation phase. Expanded memory covers decoding alone. These are separate measurements, collected across more than one GPU model. The CSV identifies the GPU, CPU allocation, timing scope and memory scope for each row. It includes p50, p90, p95, p99, worst request, throughput and real-time factor. RTF uses each recording’s original frame count multiplied by 20 ms.

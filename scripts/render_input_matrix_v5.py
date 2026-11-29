@@ -15,6 +15,13 @@ from btt25.v5_clock import SOURCES
 
 
 REGISTERED = {**SPECS, **EXTENSIONS, **{name: GEOMETRY[base] for name, base in SOURCES.items()}}
+COMPACT_CONTRASTS = {
+    "b20_p14_s4": ("b20_p20_s4", "b20_p30_s4", "learned14", "learned20"),
+    "learned20": ("learned20_mean", "learned20_hann", "learned20_raw_residual", "learned20_static_bank",
+                  "learned20_activity_bank", "learned20_spectral_bank", "learned20_morlet"),
+    "b20_p14_s2": ("retention40",),
+    "b20_p14_s3": ("retention60",),
+}
 
 
 def load(path):
@@ -108,7 +115,7 @@ def expanded_endpoints(root, results, compact_trials=None, split_hash=None):
 
 
 def compact_endpoints(root, results):
-    trials, performance, identities = {}, {}, set()
+    trials, performance, counts_by_trial, identities = {}, {}, {}, set()
     for path in root.glob("*/study/*/metrics.json"):
         name = path.parent.name
         if name not in results or load(path)["status"] != "complete":
@@ -118,6 +125,7 @@ def compact_endpoints(root, results):
         identities.add(tuple(provenance[k] for k in ("split_hash", "membership_hash", "source_sha256", "seed")))
         predictions, _, stats = measured(directory, "elapsed_seconds", "source_frames")
         trials[name] = {r["trial_id"]: (r["source_frames"], r["phones"]) for r in predictions}
+        counts_by_trial[name] = {r["trial_id"]: r["counts"] for r in predictions}
         counts = results[name]["counts"]
         for key in ("word_errors", "words", "phone_errors", "phones"):
             if counts[key] != sum(r["counts"][key] for r in predictions):
@@ -127,7 +135,35 @@ def compact_endpoints(root, results):
         performance[name] = {**stats, "slurm_job": directory.relative_to(root).parts[0]}
     if len(identities) != 1 or any(rows.keys() != next(iter(trials.values())).keys() for rows in trials.values()):
         raise ValueError("Compact endpoints have different trial IDs, membership, checkpoint, or seed")
-    return trials, performance, dict(zip(("split_hash", "membership_hash", "source_sha256", "seed"), identities.pop(), strict=True))
+    identity = dict(zip(("split_hash", "membership_hash", "source_sha256", "seed"), identities.pop(), strict=True))
+    return trials, performance, identity, counts_by_trial
+
+
+def write_compact_contrasts(counts_by_trial, destination):
+    fields = ("control", "condition", "metric", "delta_pp", "ci95_low_pp", "ci95_high_pp")
+    with destination.open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.DictWriter(stream, fieldnames=fields)
+        writer.writeheader()
+        for control, conditions in COMPACT_CONTRASTS.items():
+            for condition in conditions:
+                if control not in counts_by_trial or condition not in counts_by_trial:
+                    continue
+                baseline = counts_by_trial[control]
+                modified = counts_by_trial[condition]
+                ids = sorted(baseline)
+                for metric, edits, length in (("wer", "word_errors", "words"), ("per", "phone_errors", "phones")):
+                    denominators = np.array([baseline[i][length] for i in ids])
+                    if any(baseline[i][length] != modified[i][length] for i in ids):
+                        raise ValueError(f"Different reference lengths for {control} and {condition}")
+                    differences = np.array([modified[i][edits] - baseline[i][edits] for i in ids])
+                    rng = np.random.default_rng(20261129)
+                    samples = np.empty(10_000)
+                    for start in range(0, len(samples), 500):
+                        indices = rng.integers(len(ids), size=(500, len(ids)))
+                        samples[start:start+500] = 100 * differences[indices].sum(axis=1) / denominators[indices].sum(axis=1)
+                    low, high = np.percentile(samples, [2.5, 97.5])
+                    writer.writerow(dict(zip(fields, (control, condition, metric,
+                                                        100 * differences.sum() / denominators.sum(), low, high), strict=True)))
 
 
 def write_comparison_csv(summary, dest):
@@ -287,7 +323,7 @@ def main():
     results = endpoints(args.runs)
     common = ("counts", "contract", "updates", "checkpoint_sha256", "per", "wer",
               "mean_pipeline_seconds", "by_session", "by_corpus")
-    trials, performance, identity = compact_endpoints(args.runs, results)
+    trials, performance, identity, counts_by_trial = compact_endpoints(args.runs, results)
     expanded = expanded_endpoints(args.runs, results, trials, identity["split_hash"])
     if args.require_complete and (set(results) != set(REGISTERED) or set(expanded) != set(REGISTERED)):
         raise ValueError(f"Incomplete campaign. Compact missing: {sorted(set(REGISTERED)-results.keys())}. "
@@ -299,6 +335,7 @@ def main():
     (args.output / "coverage.json").write_text(json.dumps({**identity, "registered": len(REGISTERED),
         "compact_complete": sorted(results), "expanded_complete": sorted(expanded)}, indent=2) + "\n", encoding="utf-8")
     write_comparison_csv(summary, args.output / "matrix.csv")
+    write_compact_contrasts(counts_by_trial, args.output / "compact_contrasts.csv")
     for field in ("per", "wer"):
         plot(results, field, args.output / f"matrix_{field}.png")
     if any(name in GEOMETRY for name in expanded):
