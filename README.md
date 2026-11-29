@@ -47,7 +47,7 @@ To run the 12.66% tuning system from neural features, use the reference-free `bt
 - What changed when the same neural trial was smoothed, rebinned or decoded at a different rate, including the perfect-phone diagnostic. [Temporal study](reports/temporal.md)
 - Training at 20, 40 and 80 ms, including an intermediate phone head between recurrent updates. [Rate study](reports/rate_v4.md) · [Reproduction commands](docs/REPRODUCE_RATE_STUDY.md)
 - At 80 ms, the 20-bin learned front end raised compact WER from 17.92% to 19.19% and expanded WER from 13.43% to 14.65%. A raw-signal residual recovered part of the loss. [Both decoder comparisons and figures](reports/input_primary_v5.md) · [Timing matrix](docs/INPUT_MATRIX_V5.md)
-- Per-configuration error counts, latency and memory for the growing timing matrix and completed smoothing follow-ups. [Matrix graphs and CSV](reports/input_matrix_v5.md)
+- The finished timing matrix measured 135 configurations with both decoders. The trained 14-bin native model reached 13.43% expanded WER. Averaging adjacent bins gave the lowest trained PER (10.31%) and compact WER (17.65%). [Matrix graphs and per-configuration CSV](reports/input_matrix_v5.md)
 - Beam search, Qwen, LightBeam, the Transformer, and the diphone comparison. [V2 report](reports/continuation.md)
 - Confidence gating and session calibration. [V1 report](reports/results.md) · [Archived v1 revision](https://github.com/Clement-Wright/BTT-25-CW/tree/fe5fb4081f2ce256b41ba2a91f104a6a64a53deb)
 - Weights, preprocessing, and licenses. [Model card](docs/MODEL_CARD.md) · [Provenance](docs/PROVENANCE.md) · [Third-party terms](THIRD_PARTY_NOTICES.md)

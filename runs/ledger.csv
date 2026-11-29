@@ -146,9 +146,9 @@ v4-encoder-transform_only-12626016,dev_tune,complete,gilbreth:v4-rate-20261127/r
 v4-encoder-two_rate-12625370,dev_tune,complete,gilbreth:v4-rate-20261127/runs/two_rate-12625370,1235,926,0.11900299850074962,0.2852643792474722,2048 updates; matched train order and beam 50
 v4-two-rate-expanded-12627738,dev_tune,complete,gilbreth:v4-rate-20261127/runs/two-rate-expanded-12627738/study,355,926,0.11900299850074962,0.15150008287750705,Unmerged and agreement-merged expanded alignment + DistilGPT2 on 926 paired trials; 1152 vs 914 edits; 144 matched feature-to-text timing requests
 v5-primary-12655041,training-array,complete,gilbreth:v5-matrix-20261128/runs/.,6584,12038,,,Thirteen 80 ms configurations finished 2048 updates apiece; elapsed is sum of the three Slurm task wall times
-v5-geometry-12658903,training-array,submitted,gilbreth:v5-matrix-20261128/runs/.,,,,,Thirty bounded standby tasks with at most four active; 117 remaining cells
+v5-geometry-12658903,training-array,complete,gilbreth:v5-matrix-20261128/runs/.,72126,108342,,,All 30 tasks exited zero and 117 supplemental cells saved 926 compact predictions each; elapsed sums the Slurm task wall times
 v5-expanded-12658904,dev_tune,complete,gilbreth:v5-matrix-20261128/runs/.,3084,12038,,,Thirteen complete fixed expanded-decoder passes; elapsed is the sum of Slurm task wall times
-v5-geometry-expanded-12659154,dev_tune,submitted,gilbreth:v5-matrix-20261128/runs/.,,,,,Standby scoring after each matching geometry training task
+v5-geometry-expanded-12659154,dev_tune,complete,gilbreth:v5-matrix-20261128/runs/.,32660,108342,,,All 30 tasks exited zero and 117 supplemental cells saved 926 expanded predictions each; elapsed sums the Slurm task wall times
 v5-extensions-12658994,dev_tune,failed,gilbreth:v5-matrix-20261128/runs/12658994/study,26,,,,Native decoder server was missing from the isolated snapshot
 v5-ranker-12659105,dev_tune,failed,gilbreth:v5-matrix-20261128/runs/12659105/ranker,26,,,,Native decoder server was missing from the isolated snapshot
 v5-blank-12659238,dev_tune,evidence-recovered,gilbreth:v5-matrix-20261128/runs/12659238/blank,443,926,0.13545727136431784,0.24813525609149678,Ten conditions with 926 predictions each; 40 ms -0.25 row shown; report formatter failed after metrics were saved

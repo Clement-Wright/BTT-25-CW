@@ -16,7 +16,8 @@ from btt25.v5_clock import SOURCES
 
 REGISTERED = {**SPECS, **EXTENSIONS, **{name: GEOMETRY[base] for name, base in SOURCES.items()}}
 COMPACT_CONTRASTS = {
-    "b20_p14_s4": ("b20_p20_s4", "b20_p30_s4", "learned14", "learned20"),
+    "b20_p14_s4": ("b20_p20_s4", "b20_p30_s4", "learned14", "learned20", "b40_p8_s2"),
+    "b20_p16_s4": ("b40_p8_s2",),
     "learned20": ("learned20_mean", "learned20_hann", "learned20_raw_residual", "learned20_static_bank",
                   "learned20_activity_bank", "learned20_spectral_bank", "learned20_morlet"),
     "b20_p14_s2": ("retention40",),
