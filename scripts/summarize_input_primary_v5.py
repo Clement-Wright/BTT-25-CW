@@ -46,6 +46,8 @@ def summarize(root, configuration):
                                       "contract", "checkpoint_sha256", "updates", "mean_pipeline_seconds")},
             "job_id": run.parents[1].name,
             "predictions_sha256": hashlib.sha256((run / "predictions.jsonl").read_bytes()).hexdigest(),
+            "median_pipeline_seconds": float(np.median([r["elapsed_seconds"] for r in predictions.values()])),
+            "p95_pipeline_seconds": float(np.percentile([r["elapsed_seconds"] for r in predictions.values()], 95)),
             "resources": {k: resources[k] for k in ("peak_cgroup_bytes", "peak_tree_rss_bytes",
                          "peak_cuda_allocated_bytes", "elapsed_seconds", "host_ceiling_bytes")},
         }

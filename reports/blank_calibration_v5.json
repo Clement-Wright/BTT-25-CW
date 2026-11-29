@@ -1,0 +1,320 @@
+{
+  "status": "complete",
+  "trials_per_condition": 926,
+  "conditions": {
+    "gru40": {
+      "0.0": {
+        "word": {
+          "substitutions": 1271,
+          "deletions": 126,
+          "insertions": 109,
+          "reference_length": 6033,
+          "errors": 1506
+        },
+        "phoneme": {
+          "substitutions": 2388,
+          "deletions": 761,
+          "insertions": 468,
+          "reference_length": 26680,
+          "errors": 3617
+        },
+        "wer": 0.24962705121829937,
+        "per": 0.1355697151424288,
+        "evaluated_count": 926,
+        "failed_count": 0,
+        "successful_count": 926,
+        "missing_count": 0,
+        "skipped_count": 0,
+        "prediction_coverage": 1.0,
+        "score_split": "dev_tune",
+        "split_manifest_hash": "8b7bbaa899ab516c3a1bba6e21ceb58eaf07798ac2d7a591fa14a3ad0a48ffbf",
+        "freeze_manifest_hash": null,
+        "frames": 413353,
+        "argmax_blank_frames": 349461,
+        "text_differences_from_training_decoder": 24,
+        "p95_cached_logit_to_text_s": 0.10371607879642397
+      },
+      "-0.5": {
+        "word": {
+          "substitutions": 1272,
+          "deletions": 112,
+          "insertions": 119,
+          "reference_length": 6033,
+          "errors": 1503
+        },
+        "phoneme": {
+          "substitutions": 2409,
+          "deletions": 712,
+          "insertions": 497,
+          "reference_length": 26680,
+          "errors": 3618
+        },
+        "wer": 0.24912978617603182,
+        "per": 0.1356071964017991,
+        "evaluated_count": 926,
+        "failed_count": 0,
+        "successful_count": 926,
+        "missing_count": 0,
+        "skipped_count": 0,
+        "prediction_coverage": 1.0,
+        "score_split": "dev_tune",
+        "split_manifest_hash": "8b7bbaa899ab516c3a1bba6e21ceb58eaf07798ac2d7a591fa14a3ad0a48ffbf",
+        "freeze_manifest_hash": null,
+        "frames": 413353,
+        "argmax_blank_frames": 348680,
+        "text_differences_from_training_decoder": 118,
+        "p95_cached_logit_to_text_s": 0.10313774563837796
+      },
+      "-0.25": {
+        "word": {
+          "substitutions": 1272,
+          "deletions": 112,
+          "insertions": 113,
+          "reference_length": 6033,
+          "errors": 1497
+        },
+        "phoneme": {
+          "substitutions": 2398,
+          "deletions": 734,
+          "insertions": 482,
+          "reference_length": 26680,
+          "errors": 3614
+        },
+        "wer": 0.24813525609149678,
+        "per": 0.13545727136431784,
+        "evaluated_count": 926,
+        "failed_count": 0,
+        "successful_count": 926,
+        "missing_count": 0,
+        "skipped_count": 0,
+        "prediction_coverage": 1.0,
+        "score_split": "dev_tune",
+        "split_manifest_hash": "8b7bbaa899ab516c3a1bba6e21ceb58eaf07798ac2d7a591fa14a3ad0a48ffbf",
+        "freeze_manifest_hash": null,
+        "frames": 413353,
+        "argmax_blank_frames": 349067,
+        "text_differences_from_training_decoder": 84,
+        "p95_cached_logit_to_text_s": 0.10331726667936891
+      },
+      "0.25": {
+        "word": {
+          "substitutions": 1268,
+          "deletions": 132,
+          "insertions": 106,
+          "reference_length": 6033,
+          "errors": 1506
+        },
+        "phoneme": {
+          "substitutions": 2378,
+          "deletions": 787,
+          "insertions": 459,
+          "reference_length": 26680,
+          "errors": 3624
+        },
+        "wer": 0.24962705121829937,
+        "per": 0.135832083958021,
+        "evaluated_count": 926,
+        "failed_count": 0,
+        "successful_count": 926,
+        "missing_count": 0,
+        "skipped_count": 0,
+        "prediction_coverage": 1.0,
+        "score_split": "dev_tune",
+        "split_manifest_hash": "8b7bbaa899ab516c3a1bba6e21ceb58eaf07798ac2d7a591fa14a3ad0a48ffbf",
+        "freeze_manifest_hash": null,
+        "frames": 413353,
+        "argmax_blank_frames": 349867,
+        "text_differences_from_training_decoder": 74,
+        "p95_cached_logit_to_text_s": 0.10340772941708565
+      },
+      "0.5": {
+        "word": {
+          "substitutions": 1278,
+          "deletions": 141,
+          "insertions": 100,
+          "reference_length": 6033,
+          "errors": 1519
+        },
+        "phoneme": {
+          "substitutions": 2371,
+          "deletions": 809,
+          "insertions": 446,
+          "reference_length": 26680,
+          "errors": 3626
+        },
+        "wer": 0.25178186640145866,
+        "per": 0.1359070464767616,
+        "evaluated_count": 926,
+        "failed_count": 0,
+        "successful_count": 926,
+        "missing_count": 0,
+        "skipped_count": 0,
+        "prediction_coverage": 1.0,
+        "score_split": "dev_tune",
+        "split_manifest_hash": "8b7bbaa899ab516c3a1bba6e21ceb58eaf07798ac2d7a591fa14a3ad0a48ffbf",
+        "freeze_manifest_hash": null,
+        "frames": 413353,
+        "argmax_blank_frames": 350242,
+        "text_differences_from_training_decoder": 113,
+        "p95_cached_logit_to_text_s": 0.10269771772436798
+      }
+    },
+    "b20_p14_s4": {
+      "0.0": {
+        "word": {
+          "substitutions": 950,
+          "deletions": 27,
+          "insertions": 104,
+          "reference_length": 6033,
+          "errors": 1081
+        },
+        "phoneme": {
+          "substitutions": 1923,
+          "deletions": 595,
+          "insertions": 254,
+          "reference_length": 26680,
+          "errors": 2772
+        },
+        "wer": 0.17918117023039948,
+        "per": 0.10389805097451274,
+        "evaluated_count": 926,
+        "failed_count": 0,
+        "successful_count": 926,
+        "missing_count": 0,
+        "skipped_count": 0,
+        "prediction_coverage": 1.0,
+        "score_split": "dev_tune",
+        "split_manifest_hash": "8b7bbaa899ab516c3a1bba6e21ceb58eaf07798ac2d7a591fa14a3ad0a48ffbf",
+        "freeze_manifest_hash": null,
+        "frames": 206896,
+        "argmax_blank_frames": 155006,
+        "text_differences_from_training_decoder": 12,
+        "p95_cached_logit_to_text_s": 0.04635077610146254
+      },
+      "-0.5": {
+        "word": {
+          "substitutions": 950,
+          "deletions": 26,
+          "insertions": 106,
+          "reference_length": 6033,
+          "errors": 1082
+        },
+        "phoneme": {
+          "substitutions": 1931,
+          "deletions": 575,
+          "insertions": 265,
+          "reference_length": 26680,
+          "errors": 2771
+        },
+        "wer": 0.17934692524448864,
+        "per": 0.10386056971514243,
+        "evaluated_count": 926,
+        "failed_count": 0,
+        "successful_count": 926,
+        "missing_count": 0,
+        "skipped_count": 0,
+        "prediction_coverage": 1.0,
+        "score_split": "dev_tune",
+        "split_manifest_hash": "8b7bbaa899ab516c3a1bba6e21ceb58eaf07798ac2d7a591fa14a3ad0a48ffbf",
+        "freeze_manifest_hash": null,
+        "frames": 206896,
+        "argmax_blank_frames": 154549,
+        "text_differences_from_training_decoder": 55,
+        "p95_cached_logit_to_text_s": 0.047208484378643334
+      },
+      "-0.25": {
+        "word": {
+          "substitutions": 950,
+          "deletions": 26,
+          "insertions": 108,
+          "reference_length": 6033,
+          "errors": 1084
+        },
+        "phoneme": {
+          "substitutions": 1929,
+          "deletions": 586,
+          "insertions": 260,
+          "reference_length": 26680,
+          "errors": 2775
+        },
+        "wer": 0.179678435272667,
+        "per": 0.1040104947526237,
+        "evaluated_count": 926,
+        "failed_count": 0,
+        "successful_count": 926,
+        "missing_count": 0,
+        "skipped_count": 0,
+        "prediction_coverage": 1.0,
+        "score_split": "dev_tune",
+        "split_manifest_hash": "8b7bbaa899ab516c3a1bba6e21ceb58eaf07798ac2d7a591fa14a3ad0a48ffbf",
+        "freeze_manifest_hash": null,
+        "frames": 206896,
+        "argmax_blank_frames": 154781,
+        "text_differences_from_training_decoder": 37,
+        "p95_cached_logit_to_text_s": 0.045851316303014755
+      },
+      "0.25": {
+        "word": {
+          "substitutions": 954,
+          "deletions": 27,
+          "insertions": 109,
+          "reference_length": 6033,
+          "errors": 1090
+        },
+        "phoneme": {
+          "substitutions": 1921,
+          "deletions": 600,
+          "insertions": 250,
+          "reference_length": 26680,
+          "errors": 2771
+        },
+        "wer": 0.18067296535720206,
+        "per": 0.10386056971514243,
+        "evaluated_count": 926,
+        "failed_count": 0,
+        "successful_count": 926,
+        "missing_count": 0,
+        "skipped_count": 0,
+        "prediction_coverage": 1.0,
+        "score_split": "dev_tune",
+        "split_manifest_hash": "8b7bbaa899ab516c3a1bba6e21ceb58eaf07798ac2d7a591fa14a3ad0a48ffbf",
+        "freeze_manifest_hash": null,
+        "frames": 206896,
+        "argmax_blank_frames": 155220,
+        "text_differences_from_training_decoder": 44,
+        "p95_cached_logit_to_text_s": 0.046669912058860064
+      },
+      "0.5": {
+        "word": {
+          "substitutions": 956,
+          "deletions": 28,
+          "insertions": 104,
+          "reference_length": 6033,
+          "errors": 1088
+        },
+        "phoneme": {
+          "substitutions": 1914,
+          "deletions": 617,
+          "insertions": 248,
+          "reference_length": 26680,
+          "errors": 2779
+        },
+        "wer": 0.1803414553290237,
+        "per": 0.10416041979010494,
+        "evaluated_count": 926,
+        "failed_count": 0,
+        "successful_count": 926,
+        "missing_count": 0,
+        "skipped_count": 0,
+        "prediction_coverage": 1.0,
+        "score_split": "dev_tune",
+        "split_manifest_hash": "8b7bbaa899ab516c3a1bba6e21ceb58eaf07798ac2d7a591fa14a3ad0a48ffbf",
+        "freeze_manifest_hash": null,
+        "frames": 206896,
+        "argmax_blank_frames": 155446,
+        "text_differences_from_training_decoder": 46,
+        "p95_cached_logit_to_text_s": 0.047688647639006376
+      }
+    }
+  }
+}
