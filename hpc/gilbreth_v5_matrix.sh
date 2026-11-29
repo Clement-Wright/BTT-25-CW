@@ -9,6 +9,7 @@ mkdir -p "$out"
 scontrol show job -o "$SLURM_JOB_ID" > "$out/scheduler-start.txt"
 source_dir="${BTT_V5_SOURCE:-$campaign/source}"
 entry="${BTT_V5_RUNNER:-btt25.v5_matrix}"
+test -s "$source_dir/scripts/decoder_server.py"
 export PYTHONPATH="$source_dir/src"
 export BTT_FLASHLIGHT_VARIANT=unlimited-label-patch
 export BTT_STOP_FILE="$out/stop"

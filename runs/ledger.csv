@@ -149,9 +149,14 @@ v5-primary-12655041,training-array,complete,gilbreth:v5-matrix-20261128/runs/.,6
 v5-geometry-12658903,training-array,submitted,gilbreth:v5-matrix-20261128/runs/.,,,,,Thirty bounded standby tasks with at most four active; 117 remaining cells
 v5-expanded-12658904,dev_tune,complete,gilbreth:v5-matrix-20261128/runs/.,3084,12038,,,Thirteen complete fixed expanded-decoder passes; elapsed is the sum of Slurm task wall times
 v5-geometry-expanded-12659154,dev_tune,submitted,gilbreth:v5-matrix-20261128/runs/.,,,,,Standby scoring after each matching geometry training task
-v5-extensions-12658994,dev_tune,submitted,gilbreth:v5-matrix-20261128/runs/12658994/study,,,,,Native 20-bin projection and Morlet modulation and event-gated phone head
-v5-ranker-12659105,dev_tune,submitted,gilbreth:v5-matrix-20261128/runs/12659105/ranker,,,,,Listwise training on 256 official training trials and immutable V4 tuning lists
+v5-extensions-12658994,dev_tune,failed,gilbreth:v5-matrix-20261128/runs/12658994/study,26,,,,Native decoder server was missing from the isolated snapshot
+v5-ranker-12659105,dev_tune,failed,gilbreth:v5-matrix-20261128/runs/12659105/ranker,26,,,,Native decoder server was missing from the isolated snapshot
 v5-blank-12659238,dev_tune,evidence-recovered,gilbreth:v5-matrix-20261128/runs/12659238/blank,443,926,0.13545727136431784,0.24813525609149678,Ten conditions with 926 predictions each; 40 ms -0.25 row shown; report formatter failed after metrics were saved
-v5-clock-12659277,dev_tune,submitted,gilbreth:v5-matrix-20261128/runs/12659277/study,,,,,Physical-time gate retention initialization at 40 and 60 ms with fixed 14-bin patch
-v5-extensions-expanded-12659442,dev_tune,submitted,gilbreth:v5-matrix-20261128/runs/12659442/.,,,,,Fixed expanded decoder for the three follow-up front ends after training
-v5-clock-expanded-12659443,dev_tune,submitted,gilbreth:v5-matrix-20261128/runs/12659443/.,,,,,Fixed expanded decoder for both clock-adjusted GRUs after training
+v5-clock-12659277,dev_tune,failed,gilbreth:v5-matrix-20261128/runs/12659277,93,,,,Job invoked default matrix entry point before training started
+v5-extensions-expanded-12659442,dev_tune,cancelled,gilbreth:v5-matrix-20261128/runs/12659442/.,,,,,Training dependency failed
+v5-clock-expanded-12659443,dev_tune,cancelled,gilbreth:v5-matrix-20261128/runs/12659443/.,,,,,Training dependency failed
+v5-extensions-12659553,dev_tune,submitted,gilbreth:v5-matrix-20261128/runs/12659553/study,,,,,Corrected snapshot for native projection and Morlet modulation and event-gated emissions
+v5-ranker-12659554,dev_tune,submitted,gilbreth:v5-matrix-20261128/runs/12659554/ranker,,,,,Corrected snapshot for listwise calibration over immutable V4 candidates
+v5-clock-12659555,dev_tune,submitted,gilbreth:v5-matrix-20261128/runs/12659555/study,,,,,Fixed 14-bin input with physical-time gate retention initialization at 40 and 60 ms
+v5-extensions-expanded-12659558,dev_tune,submitted,gilbreth:v5-matrix-20261128/runs/12659558/.,,,,,Fixed expanded decoder after corrected front-end training
+v5-clock-expanded-12659559,dev_tune,submitted,gilbreth:v5-matrix-20261128/runs/12659559/.,,,,,Fixed expanded decoder after corrected clock-adjusted GRU training

@@ -7,7 +7,9 @@ campaign="$project/v5-matrix-20261128"
 root="$campaign/runs/${SLURM_JOB_ID:?}"
 mkdir -p "$root"
 scontrol show job -o "$SLURM_JOB_ID" > "$root/scheduler-start.txt"
-export PYTHONPATH="$campaign/ranker-source/src"
+source_dir="${BTT_V5_RANKER_SOURCE:-$campaign/ranker-source}"
+test -s "$source_dir/scripts/decoder_server.py"
+export PYTHONPATH="$source_dir/src"
 export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 BTT_FLASHLIGHT_VARIANT=unlimited-label-patch
 export BTT_STOP_FILE="$root/stop"
