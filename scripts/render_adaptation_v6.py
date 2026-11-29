@@ -66,8 +66,9 @@ def plot(summary, dest):
         for axis in axes[1:, col]:
             lo, hi = axis.get_xlim()
             left, right = min(left, lo), max(right, hi)
+        padding = .025 * (right - left)
         for axis in axes[:, col]:
-            axis.set_xlim(left, right)
+            axis.set_xlim(left - padding, right + padding)
         axes[-1, col].set_xlabel(label)
     handles = {label: handle for axis in axes[:, 0]
                for handle, label in zip(*axis.get_legend_handles_labels(), strict=True)}
