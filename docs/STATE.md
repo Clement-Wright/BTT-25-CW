@@ -1,5 +1,13 @@
 # Project state
 
+## V7 region and modality ablation
+
+The intact A100 replay `12683920` and paired A10 decoder replay `12683944_0` completed all 926 tuning trials. On the A10 the intact checkpoint made 2,669 phone errors out of 26,680 and 1,280 compact or 772 expanded word errors out of 6,033. The separate A100 compact control recovered the same total phone and word errors. The expanded WER for this replay is 12.80%. The earlier V4 result of 12.66% remains separate.
+
+Array `12683981` completed the other 18 masks, and job `12684075` verified all 19 paired endpoints and 35,188 saved predictions. Independent local aggregation matched all three cluster CSV hashes. Gradient job `12684175` scored all 926 trials. Its first attempt, `12684074`, stopped before recording a gradient because the tensor needed detaching. No V7 jobs remain active.
+
+Private runs and gradients are under `$RCAC_SCRATCH/btt-25-cw/v7-regions-20261129`. The next region-aware training comparison would preserve the original Gaussian path and compare the actual array-by-modality groups against shuffled groups and a parameter-matched ungrouped residual. The current result measures the frozen checkpoint under masking and does not establish an accuracy gain from retraining. [Measurements and figures](../reports/region_ablation.md) · [Protocol and reproduction](REGION_ABLATION.md)
+
 ## V6 encoder adaptation
 
 The campaign at `$RCAC_SCRATCH/btt-25-cw/v6-adaptation-20261129` compares 18 conditions at 4,096 updates each. New controls compare upper, first and all-layer tuning plus aligned teacher distillation. Front ends preserve the 14-bin, 80 ms anchor and test raw, five-bin average, direct wavelets and per-channel adaptive state. Gate comparisons use same-cadence controls at 40, 60 and 80 ms. [Study design and reproduction](ADAPTATION_V6.md)

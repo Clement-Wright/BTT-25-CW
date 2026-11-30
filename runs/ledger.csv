@@ -176,3 +176,9 @@ v6-expanded-12670053,dev_tune,complete,gilbreth:v6-adaptation-20261129/runs/.,85
 v6-budget-12670054,training-array,complete,gilbreth:v6-adaptation-20261129/budget-controls/runs/.,2206,1852,,,Both shorter controls completed; verified the shared training prefix
 v6-budget-expanded-12670055,dev_tune,complete,gilbreth:v6-adaptation-20261129/budget-controls/runs/.,316,1852,,,Two complete fixed expanded decodes for the matched shorter controls
 v6-paired-expanded-12670460,dev_tune,complete,gilbreth:v6-adaptation-20261129/analysis/paired-expanded.json,21,0,,,Recomputed 20 expanded word scores and 17 paired comparisons from existing predictions
+v7-intact-a100-12683920,dev_tune,complete,gilbreth:v7-regions-20261129/runs/12683920/study,149,926,0.10003748125937031,0.21216641803414554,Independent compact replay
+v7-intact-pair-12683944,dev_tune,complete,gilbreth:v7-regions-20261129/runs/12683944,364,1852,0.10003748125937031,0.12796287087684402,A10 compact and expanded replay; WER column is expanded
+v7-masks-12683981,dev_tune,complete,gilbreth:v7-regions-20261129/runs,4242,33336,,,Eighteen paired masks; elapsed sums Slurm task wall times
+v7-saliency-12684074,dev_tune,failed,gilbreth:v7-regions-20261129/saliency-12684074,23,0,,,Stopped on conversion of tensor requiring gradients before recording first trial
+v7-saliency-12684175,dev_tune,complete,gilbreth:v7-regions-20261129/saliency-12684175,51,0,,,Saved per-input gradients for 926 CTC-feasible trials
+v7-analysis-12684075,dev_tune,complete,gilbreth:v7-regions-20261129/analysis-12684075,22,0,,,Verified 19 complete paired results; all three aggregate CSV hashes matched local replay

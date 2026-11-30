@@ -37,6 +37,13 @@ def supported_emission_cache(receipt, origin):
     contract = receipt["contract"]
     if contract.get("matrix_version") == 1:
         return True
+    if "region_ablation.py" in origin.get("hashes", {}):
+        from btt25.region_ablation import conditions
+        channels = conditions().get(receipt["condition"])
+        fields = ("grid_ms", "patch", "stride", "emission_ms", "classes", "blank")
+        return (channels is not None and contract.get("channels") == list(channels)
+                and contract.get("intervention") == "zero released z-scores before smoothing and session mixing"
+                and tuple(contract.get(field) for field in fields) == (20, 14, 4, 80, 41, 0))
     if "v6_adaptation.py" not in origin.get("hashes", {}):
         return False
     from btt25.v6_adaptation import CONDITIONS
@@ -124,6 +131,9 @@ def run(args):
                         expected = Path("logits") / f'{row["official_order_index"]:05d}.npy'
                         if rel != expected:
                             raise ValueError("Unexpected cached matrix emission filename")
+                        if ("region_ablation.py" in origin.get("hashes", {})
+                                and sha256(matrix_cache / rel) != cached[row["trial_id"]].get("logit_sha256")):
+                            raise ValueError("Ablation cache emission hash mismatch")
                         array = np.load(matrix_cache / rel, allow_pickle=False)
                         shape = (cached[row["trial_id"]]["emission_frames"], 41)
                         if array.shape != shape or array.dtype != np.float32 or not np.isfinite(array).all():

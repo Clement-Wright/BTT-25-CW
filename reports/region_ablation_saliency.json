@@ -1,0 +1,80 @@
+{
+  "status": "complete",
+  "trials_scored": 926,
+  "expected_trials": 926,
+  "ctc_infeasible": 0,
+  "groups": {
+    "v6v": {
+      "gradient_share": 0.27878865599632263,
+      "gradient_input_share": 0.2765289843082428
+    },
+    "area4": {
+      "gradient_share": 0.2501823902130127,
+      "gradient_input_share": 0.25297728180885315
+    },
+    "55b": {
+      "gradient_share": 0.26922380924224854,
+      "gradient_input_share": 0.27291569113731384
+    },
+    "d6v": {
+      "gradient_share": 0.2018052339553833,
+      "gradient_input_share": 0.19757801294326782
+    },
+    "tc": {
+      "gradient_share": 0.45988738536834717,
+      "gradient_input_share": 0.4632169306278229
+    },
+    "sbp": {
+      "gradient_share": 0.5401126742362976,
+      "gradient_input_share": 0.5367830991744995
+    },
+    "v6v_tc": {
+      "gradient_share": 0.12678170204162598,
+      "gradient_input_share": 0.12755094468593597
+    },
+    "area4_tc": {
+      "gradient_share": 0.113868348300457,
+      "gradient_input_share": 0.11648533493280411
+    },
+    "55b_tc": {
+      "gradient_share": 0.12408430129289627,
+      "gradient_input_share": 0.12723535299301147
+    },
+    "d6v_tc": {
+      "gradient_share": 0.09515305608510971,
+      "gradient_input_share": 0.09194528311491013
+    },
+    "v6v_sbp": {
+      "gradient_share": 0.15200693905353546,
+      "gradient_input_share": 0.14897805452346802
+    },
+    "area4_sbp": {
+      "gradient_share": 0.1363140493631363,
+      "gradient_input_share": 0.13649193942546844
+    },
+    "55b_sbp": {
+      "gradient_share": 0.14513951539993286,
+      "gradient_input_share": 0.14568033814430237
+    },
+    "d6v_sbp": {
+      "gradient_share": 0.1066521555185318,
+      "gradient_input_share": 0.1056327298283577
+    },
+    "mixed1": {
+      "gradient_share": 0.2523424029350281,
+      "gradient_input_share": 0.25230464339256287
+    },
+    "mixed2": {
+      "gradient_share": 0.24516502022743225,
+      "gradient_input_share": 0.24253495037555695
+    },
+    "mixed3": {
+      "gradient_share": 0.24676118791103363,
+      "gradient_input_share": 0.24818755686283112
+    },
+    "mixed4": {
+      "gradient_share": 0.2557314932346344,
+      "gradient_input_share": 0.2569728493690491
+    }
+  }
+}
